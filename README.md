@@ -8,7 +8,7 @@ Hommage 3D **original** à l'esthétique des villes-tests nucléaires des année
 
 ## Lancer la carte
 
-Ouvrez `nuketown-3d.html` dans un navigateur de bureau (une connexion est requise au premier chargement pour la bibliothèque Three.js r128 servie par CDN). Le tout tient dans un seul fichier HTML.
+Ouvrez `nuketown-3d.html` dans un navigateur de bureau (une connexion est requise au premier chargement pour la bibliothèque Three.js r170 servie par CDN, via importmap ES modules). Le tout tient dans un seul fichier HTML.
 
 ## Commandes
 
@@ -26,7 +26,7 @@ Clavier + souris requis (pas de tactile).
 ## Ce que contient la carte
 
 - **Deux pavillons à étage** entièrement meublés et visitables : salon (canapé, TV, bibliothèque), cuisine équipée, salle à manger, chambre à l'étage, escaliers praticables, porche, garage avec voiture
-- **Bus scolaire** visitable avec passagers mannequins, **camionnette**, **tour horloge** dont les aiguilles affichent l'heure réelle, **bunker d'observation** avec antenne et balise clignotante
+- **Bus scolaire** visitable avec passagers mannequins, **camionnette**, **tour horloge** dont les aiguilles affichent l'heure réelle, **bunker d'observation** avec antenne et balise rouge, sacs de sable
 - 13 **mannequins** (dans le bus, sur la balançoire animée, à l'arrêt de bus…), balançoire, bac à sable, étendoir, arbres, haies, clôtures à piquets, lampadaires, poteaux électriques avec fils, panneaux et cibles de tir
 - Enceinte béton à bandes hachurées, tours d'observation d'angle, désert, montagnes, poussière en suspension, ombres dynamiques
 
@@ -38,9 +38,9 @@ Moteur FPS maison : accélération/amortissement, collisions AABB complètes (mu
 
 ## Technique
 
-- Three.js r128 (CDN), un seul fichier, aucune dépendance de build
+- Three.js r170 en module ES (importmap, CDN jsdelivr), un seul fichier, aucune dépendance de build
 - Toutes les textures sont générées au chargement par canvas 2D (aucune image externe)
-- Poignée de debug : `window.NT` (téléportation, accès scène/colliders) pour tester facilement
-- Logique validée par une suite de simulation : 22 vérifications (escaliers des deux maisons, portes, intérieur du bus, bunker, saut, course, collisions) — toutes au vert
+- Poignée de debug : `window.__nk` (accès joueur, touches, caméra, renderer) pour tester facilement
+- Vérifié en navigateur headless : 0 erreur console, captures d'écran contrôlées (vue d'ensemble, rue, salon)
 
 ![Intérieur du salon](docs/capture-salon.png)
