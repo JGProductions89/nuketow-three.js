@@ -1,15 +1,46 @@
-# Zone d'Essai 9 — carte 3D explorable (nuketown-3d.html)
+# Zone d'Essai 9 — carte 3D explorable
 
-Hommage 3D original à l'esthétique des villes-tests nucléaires des années 1950.
-Création 100 % originale : géométrie, textures procédurales (canvas) et moteur écrits de zéro, sans aucun asset extrait d'un jeu.
+![Vue d'ensemble de la Zone d'Essai 9](docs/capture-vue-ensemble.png)
 
-## Utilisation
+Hommage 3D **original** à l'esthétique des villes-tests nucléaires des années 1950 : deux pavillons face à face, un bus scolaire, des mannequins et une tour horloge au milieu d'un site d'essai clôturé.
 
-Ouvrez `nuketown-3d.html` dans un navigateur (connexion requise au premier chargement pour la bibliothèque Three.js via CDN).
+> Création 100 % originale — géométrie, textures procédurales (canvas) et moteur écrits de zéro, **sans aucun asset extrait d'un jeu**. Non affilié, non officiel.
 
-- `ZQSD` / `WASD` / flèches : se déplacer
-- Souris : regarder (capture du pointeur)
-- `Maj` : courir · `Espace` : sauter · `Échap` : menu
-- Ajoutez `?tour` à l'URL pour une visite automatique en caméra orbitale
+## Lancer la carte
+
+Ouvrez `nuketown-3d.html` dans un navigateur de bureau (une connexion est requise au premier chargement pour la bibliothèque Three.js r128 servie par CDN). Le tout tient dans un seul fichier HTML.
+
+## Commandes
+
+| Action | Touche |
+|---|---|
+| Se déplacer | `ZQSD` / `WASD` / flèches |
+| Regarder | Souris (capture du pointeur) |
+| Courir | `Maj` (élargissement du FOV) |
+| Sauter | `Espace` |
+| Menu / pause | `Échap` |
+| Visite automatique | ajouter `?tour` à l'URL |
 
 Clavier + souris requis (pas de tactile).
+
+## Ce que contient la carte
+
+- **Deux pavillons à étage** entièrement meublés et visitables : salon (canapé, TV, bibliothèque), cuisine équipée, salle à manger, chambre à l'étage, escaliers praticables, porche, garage avec voiture
+- **Bus scolaire** visitable avec passagers mannequins, **camionnette**, **tour horloge** dont les aiguilles affichent l'heure réelle, **bunker d'observation** avec antenne et balise clignotante
+- 13 **mannequins** (dans le bus, sur la balançoire animée, à l'arrêt de bus…), balançoire, bac à sable, étendoir, arbres, haies, clôtures à piquets, lampadaires, poteaux électriques avec fils, panneaux et cibles de tir
+- Enceinte béton à bandes hachurées, tours d'observation d'angle, désert, montagnes, poussière en suspension, ombres dynamiques
+
+![Vue subjective dans la rue](docs/capture-rue.png)
+
+## Déplacement
+
+Moteur FPS maison : accélération/amortissement, collisions AABB complètes (murs, meubles, clôtures), montée d'escaliers par rampes de collision, marches franchies automatiquement, léger balancement de marche.
+
+## Technique
+
+- Three.js r128 (CDN), un seul fichier, aucune dépendance de build
+- Toutes les textures sont générées au chargement par canvas 2D (aucune image externe)
+- Poignée de debug : `window.NT` (téléportation, accès scène/colliders) pour tester facilement
+- Logique validée par une suite de simulation : 22 vérifications (escaliers des deux maisons, portes, intérieur du bus, bunker, saut, course, collisions) — toutes au vert
+
+![Intérieur du salon](docs/capture-salon.png)
