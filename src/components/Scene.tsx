@@ -5,7 +5,7 @@ import { Sky } from '@react-three/drei'
 import { buildWorld } from '../game/world0'
 import { anims, clockHands } from '../game/state'
 import {
-  player, key, updatePlayer, updateTransition, startTransition,
+  player, key, updatePlayer, updateTransition, startTransition, transition,
   bindKeyboard, adjustSpeed, EYE,
 } from '../game/player'
 
@@ -154,6 +154,7 @@ export default function Scene({ mode, onEnterFps }: SceneProps) {
         ;(window as unknown as Record<string, unknown>).__nk = {
           player, key, camera, renderer: gl, scene,
           teleport: (x: number, z: number, yaw = 0) => { player.x = x; player.z = z; player.yaw = yaw; player.feet = 0; player.vy = 0 },
+          skipTransition: () => { transition.active = false },
         }
       }}
     >

@@ -39,7 +39,7 @@ Transitions fluides entre la caméra orbitale (menu / vue aérienne) et la vue p
 ## Ce que contient la scène
 
 - **Deux pavillons à étage** entièrement meublés et visitables : salon, cuisine équipée, salle à manger, chambre à l'étage, escaliers praticables, porche, garage avec voiture (ampoule d'éclairage intérieure)
-- **Architecture détaillée** : encadrements et appuis de fenêtres, volets, gouttières et descentes pluviales, solins faîtiers, cheminée avec chapeau, plinthes béton, numéros de maison
+- **Architecture détaillée** : fondations en plinthe béton continue et saillante sur les quatre façades (maisons et garage) avec évents de vide sanitaire, encadrements et appuis de fenêtres, volets, gouttières et descentes pluviales, solins faîtiers, cheminée avec chapeau, numéros de maison
 - **Véhicules** : bus scolaire visitable (passagers mannequins), camionnette, voiture de garage — vitrages, roues pneus + jantes, phares et feux, pare-chocs, rétroviseurs, poignées
 - **Infrastructure** : chaussée avec marquage central, ligne d'arrêt et passages piétons, bordures de trottoir, entrées de propriétés bétonnées, lampadaires, poteaux électriques à traverses bois, isolateurs et câbles à courbure caténaire
 - **Environnement naturel** : arbres au feuillage déformé non répété, buissons et rochers à géométrie irrégulière (instanciés), touffes d'herbe, terrain sableux à variations
@@ -47,6 +47,8 @@ Transitions fluides entre la caméra orbitale (menu / vue aérienne) et la vue p
 - Enceinte béton à bandes hachurées, tours d'observation d'angle, désert, montagnes, poussière en suspension
 
 ![Façade détaillée](docs/capture-facade.png)
+
+![Fondations et raccord clôture](docs/capture-fondations.png)
 
 ## Rendu et techniques
 
@@ -86,6 +88,8 @@ src/
 - `npm run build` : 0 erreur TypeScript
 - 0 erreur console sur toutes les sessions de test
 - Inspection sous 6 angles : aérien, rue, façades rapprochées, intersection, véhicules (bus, voiture de garage confirmée par test différentiel de rendu, camionnette), détails architecturaux
+- Fondations validées en contre-plongée : plinthe continue saillante, évents de vide sanitaire, marche de porche, raccord clôture/mur sans intersection (défaut de piquets traversant la façade détecté puis corrigé)
+- Poignée de debug `__nk.skipTransition()` ajoutée pour des captures caméra déterministes en navigateur headless (la transition de 1,1 s y est ralentie par le plafond de dt)
 - Montée des deux escaliers validée chiffrablement (hauteur de rampe exacte, y compris en miroir)
 
 ![Voiture dans le garage](docs/capture-garage.png)

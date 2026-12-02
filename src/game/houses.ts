@@ -39,10 +39,19 @@ export function buildHouse(cx: number, cz: number, rot: number, v: 'A' | 'B') {
   gSolid(13, 14.8, 2.95, 3.85, 2.94, 3.06, M.trim)
   for (let i = 0; i < 9; i++) gMesh(0.05, 0.85, 0.05, M.trim).position.set(14.66, 3.35, -2.7 + i * 0.675)
 
-  /* plinthe de façade (béton) */
-  gSolid(-0.05, 0.45, 0, 0.28, -5.05, 5.05, M.concrete, { cast: false })
-  gSolid(0.25, 13.05, 0, 0.28, -5.05, -4.75, M.concrete, { cast: false })
-  gSolid(0.25, 13.05, 0, 0.28, 4.75, 5.05, M.concrete, { cast: false })
+  /* fondations : plinthe béton continue sur les 4 façades, saillante de 4 cm,
+     débordant de la face extérieure du bardage (13.13 / -0.13 / ±5.13) */
+  gSolid(-0.17, 13.17, 0, 0.32, 4.87, 5.17, M.concrete, { cast: false })
+  gSolid(-0.17, 13.17, 0, 0.32, -5.17, -4.87, M.concrete, { cast: false })
+  gSolid(12.87, 13.17, 0, 0.32, -4.87, 4.87, M.concrete, { cast: false })
+  gSolid(-0.17, 0.13, 0, 0.32, -4.87, 4.87, M.concrete, { cast: false })
+  /* évents de vide sanitaire (façades, hors porche) */
+  for (const vx of [1.8, 4.9, 8.0, 11.1]) for (const vz of [-5.17, 5.17])
+    gMesh(0.3, 0.16, 0.04, M.dark).position.set(vx, 0.18, vz)
+  for (const vz of [-3.9, 3.9]) gMesh(0.04, 0.16, 0.3, M.dark).position.set(13.17, 0.18, vz)
+  for (const vz of [-2.2, 2.2]) gMesh(0.04, 0.16, 0.3, M.dark).position.set(-0.17, 0.18, vz)
+  /* marche béton devant le porche */
+  gSolid(14.8, 15.12, 0, 0.075, -1.2, 1.2, M.concrete, { cast: false })
 
   /* --- murs RDC --- */
   const ext = { out: pal.side, in: M.plaster, outer: 1 }
@@ -126,7 +135,7 @@ export function buildHouse(cx: number, cz: number, rot: number, v: 'A' | 'B') {
     bulb.position.set(lx, ly - 0.03, lz); G_ADD(bulb)
   }
   /* tapis de bienvenue */
-  const dm = gMesh(0.8, 0.02, 0.5, M.paper); dm.position.set(13.5, 0.17, 0)
+  const dm = gMesh(0.8, 0.02, 0.5, M.paper); dm.position.set(13.5, 0.16, 0)
   /* numéro de maison */
   const num = gMesh(0.24, 0.24, 0.03, v === 'A' ? M.numA : M.numB); num.position.set(13.15, 2.35, 1.35)
 
@@ -167,6 +176,11 @@ export function buildGarage() {
   solid(-16.45, -9.95, 2.3, 2.6, 4.95, 5.2, M.sidingW)
   solid(-16.45, -9.95, 0, 2.6, 4.95, 5.2, M.sidingW)
   solid(-16.65, -10.0, 2.6, 2.85, 4.8, 10.7, M.concrete)
+  /* plinthe de fondations du garage (côtés exposés) */
+  solid(-16.49, -16.2, 0, 0.3, 4.95, 10.75, M.concrete, { cast: false })
+  solid(-16.45, -9.95, 0, 0.3, 10.5, 10.79, M.concrete, { cast: false })
+  solid(-9.95, -9.91, 0, 0.3, 4.95, 6.8, M.concrete, { cast: false })
+  solid(-9.95, -9.91, 0, 0.3, 8.8, 10.75, M.concrete, { cast: false })
   /* porte basculante relevée + rails */
   const gdoor = new THREE.Mesh(geoBox(0.06, 2.0, 2.0), M.trim)
   gdoor.position.set(-10.7, 1.9, 7.8); gdoor.rotation.x = 1.15; gdoor.castShadow = true
